@@ -7,6 +7,10 @@ launcher uses a light native egui interface and the Windows icon in
 `assets/launcher.ico`; font management and driver installation are out of
 scope.
 
+The launcher source is available under the MIT License. This license applies
+to this repository; ER Diagrams and other downloaded applications retain
+their own licenses.
+
 Download the Windows installer from the [latest GitHub release](https://github.com/zanadu777/app-launcher/releases/latest).
 It installs per-user and does not require administrator access.
 
