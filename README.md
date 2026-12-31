@@ -7,10 +7,17 @@ launcher uses a light native egui interface and the Windows icon in
 `assets/launcher.ico`; font management and driver installation are out of
 scope.
 
+Download the Windows installer from the [latest GitHub release](https://github.com/zanadu777/app-launcher/releases/latest).
+It installs per-user and does not require administrator access.
+
 The catalog is verified using a locally trusted Minisign public key before its
 contents are parsed. Each app entry specifies a separate Minisign public key
 for verifying that app's package. Private keys must stay outside the
 repositories and must not be sent to the launcher.
+
+To publish a new Windows installer, push a `v*` tag. The release workflow
+builds the x64 launcher and publishes an Inno Setup installer to GitHub
+Releases.
 
 ## Trust and release setup
 
