@@ -24,7 +24,7 @@ impl LauncherApp {
     fn new(creation_context: &eframe::CreationContext<'_>) -> Self {
         creation_context
             .egui_ctx
-            .set_visuals(egui::Visuals::light());
+            .set_theme(egui::Theme::Light);
         let (sender, receiver) = mpsc::channel();
         let mut app = Self {
             sender,
