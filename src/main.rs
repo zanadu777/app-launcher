@@ -1,5 +1,6 @@
 mod installer;
 
+use std::sync::Arc;
 use std::sync::mpsc::{self, Receiver, Sender};
 
 use eframe::egui;
@@ -20,7 +21,10 @@ struct LauncherApp {
 }
 
 impl LauncherApp {
-    fn new() -> Self {
+    fn new(creation_context: &eframe::CreationContext<'_>) -> Self {
+        creation_context
+            .egui_ctx
+            .set_visuals(egui::Visuals::light());
         let (sender, receiver) = mpsc::channel();
         let mut app = Self {
             sender,
@@ -176,16 +180,39 @@ impl eframe::App for LauncherApp {
     }
 }
 
-fn main() -> eframe::Result {
+fn launcher_icon() -> Result<Arc<egui::IconData>, image::ImageError> {
+    let icon = image::load_from_memory(include_bytes!("../assets/launcher.ico"))?.to_rgba8();
+    let (width, height) = icon.dimensions();
+    Ok(Arc::new(egui::IconData {
+        rgba: icon.into_raw(),
+        width,
+        height,
+    }))
+}
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
             .with_inner_size([760.0, 440.0])
-            .with_min_inner_size([620.0, 360.0]),
+            .with_min_inner_size([620.0, 360.0])
+            .with_icon(launcher_icon()?),
         ..Default::default()
     };
     eframe::run_native(
         "App Launcher",
         options,
-        Box::new(|_creation_context| Ok(Box::new(LauncherApp::new()))),
-    )
+        Box::new(|creation_context| Ok(Box::new(LauncherApp::new(creation_context)))),
+    )?;
+    Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::launcher_icon;
+
+    #[test]
+    fn loads_launcher_icon_at_full_resolution() {
+        let icon = launcher_icon().unwrap();
+        assert_eq!((icon.width, icon.height), (256, 256));
+    }
 }

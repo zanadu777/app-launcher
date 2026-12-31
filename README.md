@@ -3,8 +3,9 @@
 Native Windows launcher for ER Diagrams. It checks the signed app catalog,
 finds the latest GitHub release, verifies the downloaded ZIP using the app key
 from the catalog, installs it under `%LOCALAPPDATA%`, and launches it. The
-launcher uses a native egui interface; font management and driver installation
-are out of scope.
+launcher uses a light native egui interface and the Windows icon in
+`assets/launcher.ico`; font management and driver installation are out of
+scope.
 
 The catalog is verified using a locally trusted Minisign public key before its
 contents are parsed. Each app entry specifies a separate Minisign public key
