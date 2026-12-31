@@ -22,9 +22,10 @@ struct LauncherApp {
 
 impl LauncherApp {
     fn new(creation_context: &eframe::CreationContext<'_>) -> Self {
-        creation_context
-            .egui_ctx
-            .set_theme(egui::Theme::Light);
+        let context = &creation_context.egui_ctx;
+        context.set_theme(egui::Theme::Light);
+        context.set_visuals_of(egui::Theme::Light, egui::Visuals::light());
+        context.set_visuals_of(egui::Theme::Dark, egui::Visuals::light());
         let (sender, receiver) = mpsc::channel();
         let mut app = Self {
             sender,
